@@ -24,8 +24,8 @@ export class AdvisorLoginPage{
     private eyeOffIcon = 'eyeOffIcon';
     readonly hidePassword : Locator;
 
-    private submitBtn = 'Sign in';
-    readonly submit : Locator;
+    private submit = 'Sign in';
+    readonly submitBtn : Locator;
 
     private homeHeading = 'Home';
     readonly home : Locator;
@@ -63,7 +63,7 @@ export class AdvisorLoginPage{
         this.password = this.page.getByTestId(this.passwordField);
         this.showPassword = this.page.getByTestId(this.eyeIcon);
         this.hidePassword = this.page.getByTestId(this.eyeOffIcon);
-        this.submit = this.page.getByRole('button', {name : this.submitBtn, exact : true});
+        this.submitBtn = this.page.getByRole('button', {name : this.submit, exact : true});
         this.home = this.page.getByRole('heading', {name : this.homeHeading});
         this.errorMessage = this.page.getByText(this.errorMsg,{exact:true});
         this.signInForaMail = this.page.getByRole('button', {name : this.signInForaEmailBtn, exact : true});
@@ -79,7 +79,7 @@ export class AdvisorLoginPage{
         await this.signIn.click();
         await this.username.fill(username);
         await this.password.fill(password);
-        await this.submit.click();
+        await this.submitBtn.click();
     }
 
     async signInForaEmail(username : string, password : string) : Promise<void>{

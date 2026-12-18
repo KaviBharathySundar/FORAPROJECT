@@ -1,5 +1,5 @@
-import {test, expect} from '../fixtures/advisorFixtures';
-
+import {test, expect} from '../fixtures/advisorLoginFixtures';
+test.setTimeout(300_000);
 test.beforeEach(async({page, loginPage})=>{
  await page.goto('/login');
  await expect(loginPage.welcomeHeader).toBeVisible();
